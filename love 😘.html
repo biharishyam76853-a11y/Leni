@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaii ❤️ Lenii Love Agreement 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="hearts"></div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="I_Wanna_Be_Yours.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="music-controls">
+    <button class="music-btn" onclick="toggleMusic()">🎶 Play</button>
+    <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.5">
+  </div>
+
+  <!-- INTRO -->
+  <div id="introScreen" class="screen">
+    <h1 class="title">Hii Hotiii 😘💋</h1>
+    <p class="subtitle">Part 2: More Romantic Questions 😍</p>
+    <h2 class="names">Vaii ❤️ Lenii</h2>
+
+    <div class="kissAnim">💋💋💋</div>
+
+    <button class="startBtn" onclick="startLove()">Start Part 2 💖</button>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="questionScreen" class="screen hidden">
+    <div class="card">
+      <h2 id="progressText" class="progress"></h2>
+      <h1 id="questionText" class="question"></h1>
+
+      <div class="btnRow">
+        <button class="yesBtn" onclick="answerYes()">YES 😘</button>
+        <button class="noBtn" onclick="answerNo()">NO 🙈</button>
+      </div>
+
+      <textarea id="answerInput" placeholder="Write your sweet answer Lenii 💖"></textarea>
+
+      <p id="errorText" class="error hidden"></p>
+
+      <button class="nextBtn" onclick="nextQuestion()">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div id="finalScreen" class="screen hidden">
+    <h1 class="finalTitle">Aww Lenii You Completed Part 2 😘❤️</h1>
+    <p class="finalSub">Now open your surprise gift again 🎁</p>
+
+    <div id="giftBox" class="giftBox" onclick="openLetter()">🎁</div>
+
+    <div id="loveLetter" class="loveLetter hidden">
+      <h2>💌 Letter from Vaii to Lenii</h2>
+      <p id="letterText"></p>
+
+      <h3 class="foreverText">💍 You won my woman... I will be your forever ♾️</h3>
+
+      <button class="downloadBtn" onclick="downloadLoveFile()">📥 Download Love File</button>
+
+      <a id="whatsappBtn" class="whatsappBtn" target="_blank">💚 Open WhatsApp</a>
+
+      <button class="restartBtn" onclick="restart()">🔁 Restart</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff4b7d, #ffb3c7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.6s ease;
+}
+
+.screen {
+  width: 100%;
+  max-width: 520px;
+  padding: 25px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.title {
+  font-size: 2.3rem;
+  color: white;
+  text-shadow: 0 5px 10px rgba(0,0,0,0.4);
+}
+
+.subtitle {
+  color: #fff;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.names {
+  margin-top: 8px;
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+.kissAnim {
+  font-size: 2.5rem;
+  margin: 18px 0;
+  animation: kissMove 1.3s infinite alternate;
+}
+
+.startBtn {
+  margin-top: 20px;
+  background: white;
+  border: none;
+  padding: 14px 22px;
+  font-size: 1.1rem;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.startBtn:hover {
+  transform: scale(1.08);
+  background: #ffe6f0;
+}
+
+.card {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(14px);
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.progress {
+  font-size: 1rem;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.question {
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 18px;
+  text-shadow: 0 5px 10px rgba(0,0,0,0.35);
+}
+
+.btnRow {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.yesBtn, .noBtn {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.yesBtn {
+  background: #fff;
+}
+
+.noBtn {
+  background: #ff2d55;
+  color: white;
+}
+
+.yesBtn:hover, .noBtn:hover {
+  transform: scale(1.08);
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  border-radius: 18px;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  outline: none;
+  resize: none;
+}
+
+.nextBtn {
+  margin-top: 15px;
+  background: white;
+  border: none;
+  padding: 12px 22px;
+  font-size: 1rem;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nextBtn:hover {
+  transform: scale(1.08);
+  background: #ffe6f0;
+}
+
+.error {
+  margin-top: 10px;
+  font-weight: bold;
+  color: yellow;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.finalTitle {
+  font-size: 2rem;
+  color: white;
+  text-shadow: 0 5px 10px rgba(0,0,0,0.4);
+}
+
+.finalSub {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: white;
+}
+
+.giftBox {
+  font-size: 5rem;
+  margin-top: 25px;
+  cursor: pointer;
+  animation: bounce 1.2s infinite;
+  transition: 0.5s;
+}
+
+.giftBox.opened {
+  transform: rotate(10deg) scale(1.2);
+  animation: none;
+}
+
+.loveLetter {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(14px);
+  padding: 18px;
+  border-radius: 22px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  animation: letterPop 0.8s ease;
+}
+
+.loveLetter h2 {
+  margin-bottom: 10px;
+}
+
+.loveLetter p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.foreverText {
+  margin-top: 14px;
+  font-size: 1.1rem;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.downloadBtn, .whatsappBtn, .restartBtn {
+  margin-top: 15px;
+  display: inline-block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+  text-decoration: none;
+  text-align: center;
+}
+
+.downloadBtn {
+  background: white;
+}
+
+.whatsappBtn {
+  background: #25d366;
+  color: white;
+}
+
+.restartBtn {
+  background: #ff2d55;
+  color: white;
+}
+
+.downloadBtn:hover, .whatsappBtn:hover, .restartBtn:hover {
+  transform: scale(1.05);
+}
+
+.music-controls {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  padding: 10px 12px;
+  border-radius: 18px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
+}
+
+.music-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  background: white;
+  transition: 0.3s;
+}
+
+.music-btn:hover {
+  transform: scale(1.08);
+  background: #ffe6f0;
+}
+
+#volumeControl {
+  width: 90px;
+  cursor: pointer;
+}
+
+#hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  animation: floatUp linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) scale(0.8); opacity: 1;}
+  100% {transform: translateY(-120vh) scale(1.3); opacity: 0;}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(25px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes kissMove {
+  from {transform: translateY(0) scale(1);}
+  to {transform: translateY(-15px) scale(1.2);}
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-15px);}
+}
+
+@keyframes letterPop {
+  from {transform: scale(0.6); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff4b7d, #ffb3c7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.6s ease;
+}
+
+.screen {
+  width: 100%;
+  max-width: 520px;
+  padding: 25px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.title {
+  font-size: 2.3rem;
+  color: white;
+  text-shadow: 0 5px 10px rgba(0,0,0,0.4);
+}
+
+.subtitle {
+  color: #fff;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.names {
+  margin-top: 8px;
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+.kissAnim {
+  font-size: 2.5rem;
+  margin: 18px 0;
+  animation: kissMove 1.3s infinite alternate;
+}
+
+.startBtn {
+  margin-top: 20px;
+  background: white;
+  border: none;
+  padding: 14px 22px;
+  font-size: 1.1rem;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.startBtn:hover {
+  transform: scale(1.08);
+  background: #ffe6f0;
+}
+
+.card {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(14px);
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.progress {
+  font-size: 1rem;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.question {
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 18px;
+  text-shadow: 0 5px 10px rgba(0,0,0,0.35);
+}
+
+.btnRow {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.yesBtn, .noBtn {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.yesBtn {
+  background: #fff;
+}
+
+.noBtn {
+  background: #ff2d55;
+  color: white;
+}
+
+.yesBtn:hover, .noBtn:hover {
+  transform: scale(1.08);
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  border-radius: 18px;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  outline: none;
+  resize: none;
+}
+
+.nextBtn {
+  margin-top: 15px;
+  background: white;
+  border: none;
+  padding: 12px 22px;
+  font-size: 1rem;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nextBtn:hover {
+  transform: scale(1.08);
+  background: #ffe6f0;
+}
+
+.error {
+  margin-top: 10px;
+  font-weight: bold;
+  color: yellow;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.finalTitle {
+  font-size: 2rem;
+  color: white;
+  text-shadow: 0 5px 10px rgba(0,0,0,0.4);
+}
+
+.finalSub {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: white;
+}
+
+.giftBox {
+  font-size: 5rem;
+  margin-top: 25px;
+  cursor: pointer;
+  animation: bounce 1.2s infinite;
+  transition: 0.5s;
+}
+
+.giftBox.opened {
+  transform: rotate(10deg) scale(1.2);
+  animation: none;
+}
+
+.loveLetter {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(14px);
+  padding: 18px;
+  border-radius: 22px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  animation: letterPop 0.8s ease;
+}
+
+.loveLetter h2 {
+  margin-bottom: 10px;
+}
+
+.loveLetter p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.foreverText {
+  margin-top: 14px;
+  font-size: 1.1rem;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.downloadBtn, .whatsappBtn, .restartBtn {
+  margin-top: 15px;
+  display: inline-block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+  text-decoration: none;
+  text-align: center;
+}
+
+.downloadBtn {
+  background: white;
+}
+
+.whatsappBtn {
+  background: #25d366;
+  color: white;
+}
+
+.restartBtn {
+  background: #ff2d55;
+  color: white;
+}
+
+.downloadBtn:hover, .whatsappBtn:hover, .restartBtn:hover {
+  transform: scale(1.05);
+}
+
+.music-controls {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  padding: 10px 12px;
+  border-radius: 18px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
+}
+
+.music-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  background: white;
+  transition: 0.3s;
+}
+
+.music-btn:hover {
+  transform: scale(1.08);
+  background: #ffe6f0;
+}
+
+#volumeControl {
+  width: 90px;
+  cursor: pointer;
+}
+
+#hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  animation: floatUp linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) scale(0.8); opacity: 1;}
+  100% {transform: translateY(-120vh) scale(1.3); opacity: 0;}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(25px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes kissMove {
+  from {transform: translateY(0) scale(1);}
+  to {transform: translateY(-15px) scale(1.2);}
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-15px);}
+}
+
+@keyframes letterPop {
+  from {transform: scale(0.6); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- Music Button -->
+<div class="musicBox">
+  <button id="musicBtn" onclick="toggleMusic()">🎶 Play Music</button>
+</div>
